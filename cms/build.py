@@ -37,6 +37,7 @@ SECOES = (
     ("edicao", "Edição zero", "index.html"),
     ("manifesto", "Manifesto", "pecas/o-que-pode-a-critica.html"),
     ("critica", "Crítica", "pecas/index.html"),
+    ("teoria", "Teoria", "teoria/index.html"),
     ("estudantina", "Estudantina", "estudantina/index.html"),
     ("clipping", "Clipping", "clipping/index.html"),
     ("sala", "Sala", "sala/index.html"),
@@ -68,6 +69,18 @@ LISTAGENS: dict[str, dict[str, str]] = {
             '<p class="prose">Rascunhos ainda em elaboração ficam na '
             '<a href="../estudantina/index.html">Estudantina</a>.</p>\n'
         ),
+    },
+    "teoria": {
+        "eyebrow": "Teoria",
+        "title": "Teoria",
+        "deck": (
+            "Conceitos em uso. Textos que testam os instrumentos da teoria "
+            "literária em objetos do presente — inclusive os que não são literatura."
+        ),
+        "description": "Textos de teoria da Revista Experimental de Crítica e Teoria Literária.",
+        "nav": "teoria",
+        "before": "",
+        "after": "",
     },
     "estudantina": {
         "eyebrow": "Bancada da turma",
@@ -790,9 +803,9 @@ def build(site: Path) -> int:
     content = site / "conteudo"
     n = 0
     publicadas: list[tuple[str, dict[str, Any]]] = []
-    for secao in ("pecas", "estudantina", "sala", "indicacoes", "premios"):
+    for secao in ("pecas", "teoria", "estudantina", "sala", "indicacoes", "premios"):
         entries = load_entries(content / secao)
-        if secao not in ("sala", "estudantina"):
+        if secao not in ("sala", "estudantina", "teoria"):
             publicadas.extend((secao, e) for e in entries)
         dest = site / secao
         dest.mkdir(parents=True, exist_ok=True)
