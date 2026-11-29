@@ -30,7 +30,7 @@ Os primeiros obstáculos são banais, como não conseguir abrir conta no banco p
 
 ## Do meme à teoria, o que já circula nos stories
 
-Nos primeiros dias depois do lançamento, a recepção do jogo também se fez em stories e vídeos curtos. Uma amostra dos que repostei entre 21 e 23/11 mostra que os próprios jogadores já fazem perguntas de crítica literária, ainda que em forma de meme:
+Nos primeiros dias depois do lançamento, a recepção do jogo também se fez em stories e vídeos curtos. Uma amostra dos que repostei entre 21 e 23/11 mostra que os próprios jogadores já fazem perguntas de crítica literária, ainda que em forma de meme. Cada item descreve o que a postagem apresenta, não um comportamento do jogo conferido à parte:
 
 - **Personagem que desconfia da ficção.** Um NPC que acredita estar preso numa simulação (@metav3rse) e outro que "quebra a quarta parede" numa sessão de alinhamento de chakras (@nerdnutella) levam a metaficção para dentro do mundo do jogo.
 - **Jogador como narrador.** Alguém que ignora as missões e narra o mapa como documentário de natureza (@insidehistory) troca o enredo escrito pelo próprio comentário.
@@ -39,7 +39,7 @@ Nos primeiros dias depois do lançamento, a recepção do jogo também se fez em
 - **Apropriação local.** Montagens de um "GTA Brasil" (@heytomeke) reescrevem o jogo em outra geografia, como paródia da paródia.
 - **O assunto que não sai da pauta.** Um clipe etiquetado apenas "Ainda o GTA" (@shady00018_) registra a própria insistência da conversa.
 
-O gesto comum a esses posts tem nome na teoria da narrativa. Gérard Genette chamou de *metalepse* a passagem indevida de um nível narrativo a outro: a personagem que fala com o autor, o leitor que entra na história. Em cada print, alguém sai do lugar que o enredo lhe reservou, e cada saída lembra um gênero ou uma tradição. As aproximações abaixo são hipóteses de leitura.
+O gesto comum a esses posts tem nome na teoria da narrativa. Gérard Genette chamou de *metalepse* a passagem indevida de um nível narrativo a outro: a personagem que fala com o autor, o leitor que entra na história. Nem todos os posts são metalepses em sentido estrito: o NPC que desconfia da simulação tematiza a passagem de nível sem realizá-la. Mas em cada print alguém sai do lugar que o enredo lhe reservou, e cada saída lembra um gênero ou uma tradição. As aproximações abaixo são hipóteses de leitura.
 
 | Post | O que se quebra | Gênero ou tradição literária |
 | --- | --- | --- |
