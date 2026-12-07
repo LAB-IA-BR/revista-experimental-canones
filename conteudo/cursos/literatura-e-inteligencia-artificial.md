@@ -111,3 +111,5 @@ TURING, Alan M. Computing machinery and intelligence. *Mind*, Oxford, v. 59, n. 
 ## Para participar
 
 Estudantes de Letras da Ufes se matriculam pelo código LET09448, no período de matrícula de 2027/1. Quem quiser acompanhar como ouvinte escreve para [orlando.albertino@ufes.br](mailto:orlando.albertino@ufes.br).
+
+O programa preliminar completo está [neste documento](https://docs.google.com/document/d/1L5z3UpBbWG3fRd4Iqzx7zwhlCG-rfDdCwTHWIOpFDV0/edit?usp=drivesdk), aberto para leitura.
