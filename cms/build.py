@@ -82,6 +82,24 @@ LISTAGENS: dict[str, dict[str, str]] = {
         "before": "",
         "after": "",
     },
+    "cursos": {
+        "eyebrow": "Cursos",
+        "title": "Cursos",
+        "deck": (
+            "As disciplinas de graduação em volta da revista: o que cada uma "
+            "pergunta, o que lê e como trabalha."
+        ),
+        "description": (
+            "Cursos de graduação em Letras da Ufes ligados à Revista Experimental "
+            "de Crítica e Teoria Literária."
+        ),
+        "nav": "cursos",
+        "before": "",
+        "after": (
+            '<p class="prose">A optativa que edita esta revista, Cânones da crítica '
+            'internacional, está descrita no <a href="../expediente.html">Expediente</a>.</p>\n'
+        ),
+    },
     "estudantina": {
         "eyebrow": "Bancada da turma",
         "title": "Estudantina",
@@ -803,9 +821,9 @@ def build(site: Path) -> int:
     content = site / "conteudo"
     n = 0
     publicadas: list[tuple[str, dict[str, Any]]] = []
-    for secao in ("pecas", "teoria", "estudantina", "sala", "indicacoes", "premios"):
+    for secao in ("pecas", "teoria", "estudantina", "sala", "indicacoes", "premios", "cursos"):
         entries = load_entries(content / secao)
-        if secao not in ("sala", "estudantina", "teoria"):
+        if secao not in ("sala", "estudantina", "teoria", "cursos"):
             publicadas.extend((secao, e) for e in entries)
         dest = site / secao
         dest.mkdir(parents=True, exist_ok=True)
