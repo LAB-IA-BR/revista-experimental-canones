@@ -35,17 +35,54 @@ MESES = (
 
 SECOES = (
     ("edicao", "Edição zero", "index.html"),
+    ("critica", "Crítica", "pecas/index.html"),
+    ("teoria", "Teoria", "teoria/index.html"),
+    ("estudantina", "Estudantina", "estudantina/index.html"),
+    ("radar", "Radar", "radar/index.html"),
+    ("cursos", "Cursos", "cursos/index.html"),
+    ("revista", "A revista", "revista.html"),
+)
+
+# Rodapé: lista plana, para ninguém depender do agrupamento do menu.
+SECOES_RODAPE = (
+    ("edicao", "Edição zero", "index.html"),
     ("manifesto", "Manifesto", "pecas/o-que-pode-a-critica.html"),
     ("critica", "Crítica", "pecas/index.html"),
     ("teoria", "Teoria", "teoria/index.html"),
     ("estudantina", "Estudantina", "estudantina/index.html"),
     ("clipping", "Clipping", "clipping/index.html"),
-    ("sala", "Sala", "sala/index.html"),
     ("indicacoes", "Indicações", "indicacoes/index.html"),
     ("premios", "Prêmios", "premios/index.html"),
+    ("cursos", "Cursos", "cursos/index.html"),
+    ("sala", "Sala", "sala/index.html"),
     ("equipes", "Equipes", "equipes.html"),
     ("colaborar", "Colaborar", "colaborar.html"),
     ("expediente", "Expediente", "expediente.html"),
+)
+
+# Seção antiga (campo nav: das peças) -> item do menu que fica marcado.
+GRUPO = {
+    "manifesto": "revista",
+    "equipes": "revista",
+    "colaborar": "revista",
+    "expediente": "revista",
+    "clipping": "radar",
+    "indicacoes": "radar",
+    "premios": "radar",
+    "sala": "cursos",
+}
+
+# Páginas escritas à mão: o build reescreve o menu delas.
+PAGINAS_ESTATICAS = (
+    "404.html",
+    "clipping/index.html",
+    "colaborar.html",
+    "expediente.html",
+    "index.html",
+    "podcasts/index.html",
+    "redacao.html",
+    "submeter.html",
+    "videos/index.html",
 )
 
 LISTAGENS: dict[str, dict[str, str]] = {
@@ -81,6 +118,27 @@ LISTAGENS: dict[str, dict[str, str]] = {
         "nav": "teoria",
         "before": "",
         "after": "",
+    },
+    "cursos": {
+        "eyebrow": "Cursos",
+        "title": "Cursos",
+        "deck": (
+            "As disciplinas de graduação em volta da revista: o que cada uma "
+            "pergunta, o que lê e como trabalha."
+        ),
+        "description": (
+            "Cursos de graduação em Letras da Ufes ligados à Revista Experimental "
+            "de Crítica e Teoria Literária."
+        ),
+        "nav": "cursos",
+        "before": "",
+        "after": (
+            '<p class="section-label">Cânones da crítica internacional</p>\n'
+            '<p class="prose">A optativa DLT13973, de 2026/2, é a que edita esta '
+            'revista. O projeto e o plano da oferta estão no '
+            '<a href="../expediente.html">Expediente</a>, e as notas das aulas na '
+            '<a href="../sala/index.html">Sala</a>.</p>\n'
+        ),
     },
     "estudantina": {
         "eyebrow": "Bancada da turma",
@@ -248,6 +306,7 @@ def prefix_for(out_path: Path, site: Path) -> str:
 
 
 def nav_html(prefix: str, current: str) -> str:
+    current = GRUPO.get(current, current)
     links = []
     for key, label, href in SECOES:
         current_attr = ' aria-current="page"' if key == current else ""
@@ -256,7 +315,7 @@ def nav_html(prefix: str, current: str) -> str:
 
 
 def footer_nav_html(prefix: str) -> str:
-    links = [f'<a href="{prefix}{href}">{label}</a>' for _, label, href in SECOES]
+    links = [f'<a href="{prefix}{href}">{label}</a>' for _, label, href in SECOES_RODAPE]
     return "\n          ".join(links)
 
 
@@ -794,6 +853,122 @@ def equipes_html(publicadas: list[tuple[str, dict[str, Any]]]) -> str:
     )
 
 
+def hub_html(eyebrow: str, title: str, deck: str, description: str, nav: str,
+             cards: list[tuple[str, str, str, str]], prefix: str) -> str:
+    """Página de entrada de um grupo do menu: cartões com (rótulo, título, href, resumo)."""
+    itens = "\n".join(
+        f"""      <article class="card">
+        <p class="eyebrow">{html.escape(rotulo)}</p>
+        <h2><a href="{html.escape(prefix + href, quote=True)}">{html.escape(titulo)}</a></h2>
+        <p>{html.escape(resumo)}</p>
+      </article>"""
+        for rotulo, titulo, href, resumo in cards
+    )
+    main = f"""    <header class="page-intro">
+      <p class="eyebrow">{html.escape(eyebrow)}</p>
+      <h1 class="page-title">{html.escape(title)}</h1>
+      <p class="deck">{html.escape(deck)}</p>
+    </header>
+    <section class="grid-3">
+{itens}
+    </section>
+"""
+    return chrome(title, description, prefix, nav, main)
+
+
+def radar_html() -> str:
+    return hub_html(
+        "O que a redação acompanha",
+        "Radar",
+        "Os olhos da redação fora da própria página: o que ela guardou, indicou e monitora.",
+        "Clipping, indicações e prêmios da Revista Experimental de Crítica e Teoria Literária.",
+        "radar",
+        [
+            ("Clipping", "Coleção Crítica", "clipping/index.html",
+             "Os posts que a redação guardou no Instagram. O original continua lá."),
+            ("Indicações", "Vídeos, podcasts e leituras", "indicacoes/index.html",
+             "O que a turma indica para ver, ouvir e ler fora da página."),
+            ("Prêmios", "Prêmios literários do mundo", "premios/index.html",
+             "O mapa dos prêmios por país, com a lista de cada ano."),
+            ("Tela", "Galeria de vídeos", "videos/index.html",
+             "Indicações no YouTube. A glosa é da casa; o original continua lá."),
+            ("Ouvido", "Galeria de podcasts", "podcasts/index.html",
+             "Episódios em que a crítica literária é o objeto."),
+        ],
+        "",
+    )
+
+
+def revista_html() -> str:
+    return hub_html(
+        "A revista",
+        "A revista",
+        "O projeto, a redação e as portas de entrada para quem quer escrever.",
+        "Manifesto, equipes, cadastro editorial e expediente da Revista Experimental de Crítica e Teoria Literária.",
+        "revista",
+        [
+            ("Manifesto", "O que pode a crítica", "pecas/o-que-pode-a-critica.html",
+             "O texto que abre a edição zero e dá o tom da revista."),
+            ("Equipes", "O mapa não é o cânone", "equipes.html",
+             "Seis regiões de monitoramento. O recorte continental é método, não destino."),
+            ("Colaborar", "Cadastro editorial", "colaborar.html",
+             "Quem escreve, edita, revisa, traduz, diagrama ou monitora entra pela ficha."),
+            ("Produção", "Submeter proposta", "submeter.html",
+             "Ficha da peça e gesto crítico à Editoria. A mesa lê e encaminha."),
+            ("Mesa", "Escrever na mesa", "redacao.html",
+             "Para quem já está no cadastro e tem a senha da sala."),
+            ("Expediente", "O projeto e o expediente", "expediente.html",
+             "O que este veículo faz, o plano da oferta e os nomes da turma."),
+        ],
+        "",
+    )
+
+
+NAV_RE = re.compile(r'(<nav class="sections" aria-label="Seções">)(.*?)(</nav>)', re.DOTALL)
+RODAPE_RE = re.compile(r'(<nav aria-label="Rodapé">)(.*?)(</nav>)', re.DOTALL)
+ATUAL_PADRAO = {"submeter.html": "revista", "redacao.html": "revista"}
+ATUAL_RE = re.compile(r'<a href="([^"]*)" aria-current="page">')
+
+
+def href_para_grupo() -> dict[str, str]:
+    mapa = {href: key for key, _label, href in SECOES}
+    for key, _label, href in SECOES_RODAPE:
+        mapa.setdefault(href, GRUPO.get(key, key))
+    return mapa
+
+
+def atualizar_menus_estaticos(site: Path) -> int:
+    """Reescreve o menu e o rodapé das páginas escritas à mão (idempotente)."""
+    mapa = href_para_grupo()
+    n = 0
+    for rel in PAGINAS_ESTATICAS:
+        path = site / rel
+        if not path.is_file():
+            continue
+        texto = path.read_text(encoding="utf-8")
+        prefix = "../" * len(Path(rel).parent.parts)
+        m = NAV_RE.search(texto)
+        atual = ""
+        if m:
+            achado = ATUAL_RE.search(m.group(2))
+            if achado:
+                href = achado.group(1)
+                atual = mapa.get(href[len(prefix):] if prefix and href.startswith(prefix) else href, "")
+        atual = atual or ATUAL_PADRAO.get(rel, "")
+        novo = NAV_RE.sub(
+            lambda mm: f"{mm.group(1)}\n      {nav_html(prefix, atual)}\n      {mm.group(3)}",
+            texto, count=1,
+        )
+        novo = RODAPE_RE.sub(
+            lambda mm: f"{mm.group(1)}\n          {footer_nav_html(prefix)}\n        {mm.group(3)}",
+            novo, count=1,
+        )
+        if novo != texto:
+            path.write_text(novo, encoding="utf-8")
+            n += 1
+    return n
+
+
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -803,9 +978,9 @@ def build(site: Path) -> int:
     content = site / "conteudo"
     n = 0
     publicadas: list[tuple[str, dict[str, Any]]] = []
-    for secao in ("pecas", "teoria", "estudantina", "sala", "indicacoes", "premios"):
+    for secao in ("pecas", "teoria", "estudantina", "sala", "indicacoes", "premios", "cursos"):
         entries = load_entries(content / secao)
-        if secao not in ("sala", "estudantina", "teoria"):
+        if secao not in ("sala", "estudantina", "teoria", "cursos"):
             publicadas.extend((secao, e) for e in entries)
         dest = site / secao
         dest.mkdir(parents=True, exist_ok=True)
@@ -824,6 +999,11 @@ def build(site: Path) -> int:
     write(site / "equipes.html", equipes_html(publicadas))
     n += 1
     print("equipes: página por continente", file=sys.stderr)
+    write(site / "radar" / "index.html", radar_html())
+    write(site / "revista.html", revista_html())
+    n += 2
+    print("radar e revista: páginas de entrada", file=sys.stderr)
+    print(f"menus: {atualizar_menus_estaticos(site)} páginas escritas à mão", file=sys.stderr)
     return n
 
 
