@@ -25,7 +25,7 @@
     if (form.website && form.website.value) return;
 
     var payload = {
-      _subject: "Cadastro editorial — Revista Experimental de Crítica e Teoria Literária (DLT13973)",
+      _subject: "Cadastro editorial — Revista Experimental de Crítica e Teoria Literária (edição 1)",
       _template: "box",
       _captcha: "false",
       _honey: form.website ? form.website.value : "",
