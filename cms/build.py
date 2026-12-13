@@ -75,6 +75,7 @@ GRUPO = {
 # Páginas escritas à mão: o build reescreve o menu delas.
 PAGINAS_ESTATICAS = (
     "404.html",
+    "chamada-edicao-1.html",
     "clipping/index.html",
     "colaborar.html",
     "expediente.html",
