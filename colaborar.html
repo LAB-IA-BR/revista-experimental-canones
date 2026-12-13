@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cadastro de colaboradoras e colaboradores editoriais da revista experimental de crítica DLT13973.">
+  <meta name="description" content="Cadastro de colaboradoras e colaboradores da Revista Experimental de Crítica e Teoria Literária. Edição 1: Literatura e Inteligência Artificial.">
   <title>Colaborar — Revista Experimental de Crítica e Teoria Literária</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Colaborar">
-  <meta property="og:description" content="Cadastro de colaboradoras e colaboradores editoriais da revista experimental de crítica DLT13973.">
+  <meta property="og:description" content="Cadastro de colaboradoras e colaboradores da Revista Experimental de Crítica e Teoria Literária. Edição 1: Literatura e Inteligência Artificial.">
   <meta property="og:url" content="https://revistadecritica.labiaes.com.br/colaborar.html">
   <meta property="og:image" content="https://revistadecritica.labiaes.com.br/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
     <header class="page-intro">
       <p class="eyebrow">Redação</p>
       <h1 class="page-title">Cadastro de colaboradores editoriais</h1>
-      <p class="deck">A Revista Experimental de Crítica e Teoria Literária ainda está em montagem, mas já tem ofício. Esta ficha organiza quem escreve, edita, revisa, traduz, diagrama e monitora publicações de crítica — por região, como combinado no grupo. Com o cadastro feito, a peça vai em <a href="submeter.html">Submeter proposta</a>.</p>
+      <p class="deck">A edição 1 da revista, dedicada a Literatura e Inteligência Artificial, recebe textos até 31/05/2027: crítica, ensaio, indicação de leitura, experimento de escrita com IA e verbete. Podem escrever estudantes da Ufes e colaboradores de fora. Esta ficha organiza quem escreve, edita, revisa, traduz e divulga. Com o cadastro feito, o texto vai em <a href="submeter.html">Submeter proposta</a>.</p>
     </header>
 
     <aside class="aviso">
@@ -92,10 +92,11 @@
         <label for="vinculo">Vínculo com a disciplina</label>
         <select id="vinculo" name="vinculo" required>
           <option value="" selected disabled>Escolha</option>
-          <option>Graduação em Letras — matrícula na DLT13973</option>
-          <option>Outro curso da UFES — matrícula na DLT13973</option>
+          <option>Estudante de Letras da Ufes</option>
+          <option>Estudante de outro curso da Ufes</option>
+          <option>Egresso da edição zero (DLT13973, 2026/2)</option>
           <option>Estudante especial / ouvinte</option>
-          <option>Colaboração externa (convite da redação)</option>
+          <option>Colaboração externa</option>
         </select>
       </div>
       <div class="field">
@@ -103,9 +104,9 @@
         <input id="matricula" name="matricula" type="text" inputmode="numeric" autocomplete="off">
       </div>
       <div class="field">
-        <label for="equipe_regional">Equipe de monitoramento</label>
-        <select id="equipe_regional" name="equipe_regional" required>
-          <option value="" selected disabled>Região da enquete do grupo</option>
+        <label for="equipe_regional">Equipe de monitoramento (opcional)</label>
+        <select id="equipe_regional" name="equipe_regional">
+          <option value="Não se aplica" selected>Não participo do monitoramento</option>
           <option>América do Sul</option>
           <option>América do Norte</option>
           <option>Europa</option>
@@ -138,13 +139,13 @@
         <span class="hint">Opcional. O veículo já se chama Revista Experimental de Crítica e Teoria Literária.</span>
       </div>
       <div class="field">
-        <label for="interesse">O que você quer fazer nesta redação</label>
-        <textarea id="interesse" name="interesse" required placeholder="Um recorte, um problema, uma revista que você já monitora, um gesto crítico que pretende ensaiar."></textarea>
+        <label for="interesse">O que você quer escrever ou fazer na revista</label>
+        <textarea id="interesse" name="interesse" required placeholder="Formato e eixo da edição 1 (autoria, gênero, máquinas que leem, ficções da máquina, arquivo e cânone, experimentos), a obra ou o problema que pretende abordar."></textarea>
       </div>
       <div class="field">
         <label class="consent">
           <input id="lgpd" name="lgpd" type="checkbox" required>
-          Autorizo o uso destes dados apenas para organizar a redação da disciplina DLT13973 (2026/2). Não serão publicados no site nem cedidos a terceiros.
+          Autorizo o uso destes dados apenas para organizar a redação da revista, projeto do Programa RELer&amp;fazer (Ufes). Não serão publicados no site nem cedidos a terceiros.
         </label>
       </div>
       <button type="submit" id="enviar">Enviar cadastro</button>
